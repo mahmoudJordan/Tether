@@ -1,0 +1,45 @@
+# Policy for a coding agent working inside a repository checkout.
+# First match wins; anything unmatched asks a human.
+version: 1
+default: ask
+rules:
+  # Reading is free.
+  - tool: read_file
+    action: allow
+  - tool: list_directory
+    action: allow
+  - tool: search_files
+    action: allow
+
+  # Writes are fine in source and docs, nowhere else.
+  - tool: write_file
+    match: { path: "src/**" }
+    action: allow
+  - tool: write_file
+    match: { path: "docs/**" }
+    action: allow
+  - tool: edit_file
+    match: { path: "src/**" }
+    action: allow
+  - tool: write_file
+    match: { path: "re:^(\\.env|.*\\.pem|.*secret.*)$" }
+    action: deny
+    reason: never touch secrets
+
+  # Shell: tests and git status are allowed with a cap; destructive or network commands never.
+  - tool: run_command
+    match: { command: "re:^(rm|sudo|curl|wget|chmod|dd|mkfs)\\b" }
+    action: deny
+    reason: destructive or network command
+  - tool: run_command
+    match: { command: "re:^(pytest|python -m pytest|ruff|mypy)\\b" }
+    action: allow
+    max_calls: 15
+  - tool: run_command
+    match: { command: "git status*" }
+    action: allow
+  - tool: run_command
+    match: { command: "git diff*" }
+    action: allow
+  - tool: run_command
+    action: ask

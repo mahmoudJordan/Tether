@@ -1,0 +1,117 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tether"
+version = "0.1.0"
+description = "A production-grade harness for Claude agents: typed tools, policy-gated tool calls, hard cost budgets, and record/replay traces."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Mahmoud Salameh" }]
+keywords = ["claude", "anthropic", "agents", "llm", "tool-use", "guardrails", "tracing", "replay"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+dependencies = [
+  "anthropic>=1.0",
+  "pydantic>=2.6",
+  "pyyaml>=6.0",
+  "typer>=0.12",
+  "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.23",
+  "pytest-cov>=5.0",
+  "ruff>=0.5",
+  "mypy>=1.10",
+  "types-PyYAML",
+]
+
+[project.scripts]
+tether = "tether.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/mahmoud-salameh/tether"
+Documentation = "https://github.com/mahmoud-salameh/tether/tree/main/docs"
+Issues = "https://github.com/mahmoud-salameh/tether/issues"
+Changelog = "https://github.com/mahmoud-salameh/tether/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tether"]
+
+[tool.hatch.build.targets.sdist]
+include = ["tether", "tests", "docs", "examples", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["error::DeprecationWarning:tether.*"]
+
+[tool.coverage.run]
+source = ["tether"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["tether", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "PL", "PTH", "C4", "T20", "ANN"]
+ignore = [
+  "PLR0913",  # many arguments are fine for configuration objects
+  "PLR2004",  # magic values in tests and small comparisons
+  "ANN401",   # Any is sometimes the honest type
+  "RUF012",   # mutable class attributes are checked by pydantic
+  "PLR0917",  # positional-argument counts: internal helpers pass run state explicitly
+  "N818",     # BudgetExceeded / CassetteMiss read better than *Error for these outcomes
+  "RUF001",   # the multiplication sign is intentional in "tool ×3" labels
+]
+
+[tool.ruff.lint.pylint]
+max-branches = 16
+max-returns = 8
+max-statements = 60
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ANN", "PLR", "S101", "T20"]
+"examples/*" = ["T20", "ANN", "E501"]
+"tether/cli.py" = ["T20", "PLR0912", "PLR0915", "B008", "C901"]
+"tether/report/html.py" = ["E501"]  # inline CSS and HTML templates
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unreachable = true
+pretty = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+check_untyped_defs = true
