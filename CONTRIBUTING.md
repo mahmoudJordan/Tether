@@ -6,7 +6,7 @@ and sharp are the most welcome kind.
 ## Setup
 
 ```bash
-git clone https://github.com/mahmoud-salameh/tether
+git clone https://github.com/mahmoudJordan/Tether
 cd tether
 python -m venv .venv && source .venv/bin/activate   # or your tool of choice
 make install

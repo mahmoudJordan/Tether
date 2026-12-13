@@ -46,10 +46,10 @@ dev = [
 tether = "tether.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/mahmoud-salameh/tether"
-Documentation = "https://github.com/mahmoud-salameh/tether/tree/main/docs"
-Issues = "https://github.com/mahmoud-salameh/tether/issues"
-Changelog = "https://github.com/mahmoud-salameh/tether/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/mahmoudJordan/Tether"
+Documentation = "https://github.com/mahmoudJordan/Tether/tree/main/docs"
+Issues = "https://github.com/mahmoudJordan/Tether/issues"
+Changelog = "https://github.com/mahmoudJordan/Tether/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["tether"]

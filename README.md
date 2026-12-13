@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mahmoud-salameh/tether/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mahmoud-salameh/tether/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/mahmoudJordan/Tether/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mahmoudJordan/Tether/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue">
   <img alt="mypy strict" src="https://img.shields.io/badge/mypy-strict-blue">
   <img alt="ruff" src="https://img.shields.io/badge/code%20style-ruff-261230">
